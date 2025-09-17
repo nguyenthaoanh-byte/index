@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Mời Sinh Nhật Thanh Yên</title>
+    <style>
+        body {
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(to bottom, #8ad5f0, #def3ff);
+        }
+        
+        .card-container {
+            position: relative;
+            width: 90%;
+            max-width: 500px;
+            background: linear-gradient(135deg, #ffd1dc, #d4f1f9, #fffacd);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            padding: 20px;
+            text-align: center;
+            animation: float 3s ease-in-out infinite;
+            overflow: hidden;
+            border: 10px solid white;
+        }
+        
+        /* Nền thay thế với gradient đẹp mắt */
+        .background-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.5) 5%, transparent 8%),
+                radial-gradient(circle at 75% 44%, rgba(255, 255, 255, 0.5) 5%, transparent 8%),
+                radial-gradient(circle at 32% 80%, rgba(255, 255, 255, 0.5) 5%, transparent 8%),
+                radial-gradient(circle at 85% 70%, rgba(255, 255, 255, 0.5) 5%, transparent 8%),
+                radial-gradient(circle at 50% 15%, rgba(255, 255, 255, 0.5) 4%, transparent 7%);
+            background-size: 30% 30%, 40% 40%, 35% 35%, 30% 30%, 40% 40%;
+            z-index: 0;
+            opacity: 0.7;
+        }
+        
+        /* Thêm hoa văn trang trí nền thay thế */
+        .decoration-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 10%, #ffb6c1 1%, transparent 5%),
+                radial-gradient(circle at 90% 30%, #add8e6 1%, transparent 5%),
+                radial-gradient(circle at 20% 60%, #e6e6fa 1%, transparent 5%),
+                radial-gradient(circle at 80% 80%, #fffacd 1%, transparent 5%),
+                radial-gradient(circle at 50% 50%, #f0e68c 1%, transparent 5%);
+            background-size: 20% 20%;
+            z-index: 0;
+            opacity: 0.5;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .ocean-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(255,255,255,0) 0%, rgba(173,216,230,0.2) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .card-header {
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 3;
+        }
+        
+        .card-title {
+            font-size: 2.5rem;
+            color: #FF69B4;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: colorChange 4s infinite;
+        }
+        
+        @keyframes colorChange {
+            0% { color: #FF69B4; }
+            33% { color: #6495ED; }
+            66% { color: #9370DB; }
+            100% { color: #FF69B4; }
+        }
+        
+        .card-body {
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 3;
+        }
+        
+        .message {
+            font-size: 1.1rem;
+            color: #5e5e5e;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .activities {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .activity {
+            background-color: rgba(255, 182, 193, 0.6);
+            padding: 10px 15px;
+            border-radius: 15px;
+            margin: 5px;
+            color: #5e5e5e;
+            font-weight: bold;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, background-color 0.3s;
+        }
+        
+        .activity:hover {
+            transform: scale(1.05);
+            background-color: rgba(173, 216, 230, 0.7);
+        }
+        
+        .details {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: rgba(147, 112, 219, 0.5);
+            border-radius: 15px;
+        }
+        
+        .detail-item {
+            margin: 10px 0;
+            font-size: 1.1rem;
+            color: #4b4b4b;
+        }
+        
+        .detail-icon {
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .contact {
+            margin-top: 15px;
+            font-style: italic;
+            color: #666;
+        }
+        
+        /* Biển và trang trí */
+        .ocean-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: linear-gradient(to bottom, rgba(173, 216, 230, 0.3), rgba(0, 105, 148, 0.5));
+            border-radius: 0 0 25px 25px;
+            z-index: 1;
+        }
+        
+        .waves {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            z-index: 1;
+            overflow: hidden;
+            border-radius: 0 0 25px 25px;
+        }
+        
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z' opacity='.25' fill='%23FFFFFF'/%3E%3Cpath d='M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z' opacity='.5' fill='%23FFFFFF'/%3E%3Cpath d='M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z' fill='%23FFFFFF'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-position: 0 bottom;
+            background-size: 100% 100%;
+            animation: wave 12s linear infinite;
+            opacity: 0.8;
+        }
+        
+        .wave:nth-child(2) {
+            animation: wave 8s linear infinite;
+            opacity: 0.6;
+        }
+        
+        .wave:nth-child(3) {
+            animation: wave 5s linear infinite;
+            opacity: 0.4;
+        }
+        
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* Nhân vật */
+        .characters {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 3;
+        }
+        
+        .mermaid {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        
+        .ariel {
+            top: 15%;
+            left: 5%;
+            animation: swim 10s linear infinite;
+        }
+        
+        .ariel::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, #ff6b8b 20%, #ff98b1 50%, transparent 70%);
+            border-radius: 50% 50% 45% 45%;
+            z-index: -1;
+        }
+        
+        .ariel::after {
+            content: "🧜‍♀️";
+            font-size: 40px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .kuromi {
+            bottom: 30%;
+            right: 5%;
+            animation: swim 8s linear infinite reverse;
+        }
+        
+        .kuromi::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, #9370DB 20%, #b19ddf 50%, transparent 70%);
+            border-radius: 45% 45% 50% 50%;
+            z-index: -1;
+        }
+        
+        .kuromi::after {
+            content: "🧜‍♀️";
+            font-size: 40px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .avocado {
+            top: 40%;
+            right: 10%;
+            animation: bounce 5s ease-in-out infinite;
+        }
+        
+        .avocado::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, #9acd32 20%, #c5e384 50%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+        
+        .avocado::after {
+            content: "🥑";
+            font-size: 40px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        @keyframes swim {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(10px, 15px) rotate(5deg); }
+            50% { transform: translate(0, 30px) rotate(0deg); }
+            75% { transform: translate(-10px, 15px) rotate(-5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Bong bóng */
+        .bubbles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        .bubble {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: rise linear infinite;
+        }
+        
+        @keyframes rise {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-100px) scale(1); opacity: 0; }
+        }
+        
+        .seaweed {
+            position: absolute;
+            bottom: 0;
+            width: 15px;
+            background-color: #2e8b57;
+            border-radius: 10px;
+            transform-origin: bottom;
+            z-index: 1;
+        }
+        
+        .seaweed:nth-child(1) {
+            height: 60px;
+            left: 10%;
+            animation: sway 4s ease-in-out infinite;
+        }
+        
+        .seaweed:nth-child(2) {
+            height: 40px;
+            left: 25%;
+            animation: sway 3s ease-in-out infinite 0.5s;
+        }
+        
+        .seaweed:nth-child(3) {
+            height: 50px;
+            right: 15%;
+            animation: sway 5s ease-in-out infinite 1s;
+        }
+        
+        .seaweed:nth-child(4) {
+            height: 35px;
+            right: 30%;
+            animation: sway 4.5s ease-in-out infinite 0.2s;
+        }
+        
+        @keyframes sway {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+        
+        .fish {
+            position: absolute;
+            font-size: 24px;
+            animation: swim-fish linear infinite;
+            z-index: 3;
+        }
+        
+        @keyframes swim-fish {
+            0% { transform: translateX(-100px) translateY(0); }
+            100% { transform: translateX(calc(100% + 100px)) translateY(20px); }
+        }
+        
+        /* Trang trí thêm */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            opacity: 0.8;
+            border-radius: 4px;
+            animation: confetti-fall linear infinite;
+            z-index: 2;
+        }
+        
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(500px) rotate(360deg); opacity: 0; }
+        }
+        
+        /* Nút xác nhận tham gia */
+        .rsvp-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            background: linear-gradient(to right, #FF69B4, #FF1493);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 3;
+            overflow: hidden;
+        }
+        
+        .rsvp-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+            background: linear-gradient(to right, #FF1493, #FF69B4);
+        }
+        
+        .rsvp-button:active {
+            transform: translateY(1px);
+        }
+        
+        .rsvp-button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        
+        .rsvp-button:hover::before {
+            left: 100%;
+        }
+        
+        /* Form xác nhận tham gia */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 10;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal {
+            width: 90%;
+            max-width: 500px;
+            background: linear-gradient(135deg, #fff4f8, #f0f8ff);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            animation: modal-appear 0.5s ease;
+        }
+        
+        @keyframes modal-appear {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            color: #ff69b4;
+            cursor: pointer;
+            transition: transform 0.3s;
+            background: none;
+            border: none;
+            outline: none;
+        }
+        
+        .modal-close:hover {
+            transform: rotate(90deg);
+        }
+        
+        .modal-title {
+            color: #FF69B4;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            color: #5e5e5e;
+            font-weight: bold;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid #d1eaff;
+            border-radius: 10px;
+            font-size: 1rem;
+            background-color: rgba(255, 255, 255, 0.8);
+            transition: border-color 0.3s;
+        }
+        
+        .form-input:focus {
+            border-color: #FF69B4;
+            outline: none;
+        }
+        
+        .form-submit {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, #FF69B4, #FF1493);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .form-submit:hover {
+            background: linear-gradient(to right, #FF1493, #FF69B4);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        
+        .form-submit:active {
+            transform: translateY(1px);
+        }
+        
+        /* Thông báo thành công */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .success-message h3 {
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+        
+        .success-icon {
+            font-size: 60px;
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            .card-container {
+                width: 95%;
+                padding: 15px;
+            }
+            
+            .card-title {
+                font-size: 2rem;
+            }
+            
+            .message, .detail-item {
+                font-size: 1rem;
+            }
+            
+            .mermaid {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .ariel::after, .kuromi::after, .avocado::after {
+                font-size: 30px;
+            }
+            
+            .modal {
+                width: 95%;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container">
+        <!-- Nền thay thế đẹp mắt -->
+        <div class="background-pattern"></div>
+        <div class="decoration-pattern"></div>
+        
+        <div class="ocean-overlay"></div>
+        
+        <div class="card-header">
+            <h1 class="card-title">🎉 Thiệp Mời Sinh Nhật 🎉</h1>
+        </div>
+        
+        <div class="card-body">
+            <div class="message">
+                Hello bạn iu,<br>
+                Tớ là <b>Thanh Yên</b> đây ~<br>
+                Tớ sắp tròn <b>5 tuổi</b> rồi nè! 🥳
+            </div>
+            
+            <div class="message">
+                Tớ mời bạn đến dự sinh nhật cùng tớ:
+            </div>
+            
+            <div class="activities">
+                <div class="activity">🍰 Ăn tiệc ngọt</div>
+                <div class="activity">🎬 Xem hoạt hình</div>
+                <div class="activity">🎨 Tô tượng vui ơi là vui!</div>
+            </div>
+            
+            <div class="details">
+                <div class="detail-item">
+                    <span class="detail-icon">📍</span> Địa điểm: H1 -- Haven Park 1
+                </div>
+                <div class="detail-item">
+                    <span class="detail-icon">⏰</span> Thời gian: 11h30 trưa, Chủ nhật (22/9/2025)
+                </div>
+                <div class="detail-item">
+                    <span class="detail-icon">📱</span> Liên hệ: 0858116855 (Ba Bơ)
+                </div>
+                
+                <!-- Nút xác nhận tham gia -->
+                <button class="rsvp-button" id="rsvp-button">Xác nhận tham gia 🎊</button>
+            </div>
+        </div>
+        
+        <div class="characters">
+            <div class="mermaid ariel"></div>
+            <div class="mermaid kuromi"></div>
+            <div class="mermaid avocado"></div>
+        </div>
+        
+        <div class="bubbles" id="bubbles"></div>
+        
+        <div class="seaweed-container" id="seaweed-container">
+            <div class="seaweed"></div>
+            <div class="seaweed"></div>
+            <div class="seaweed"></div>
+            <div class="seaweed"></div>
+        </div>
+        
+        <div class="ocean-bg"></div>
+        <div class="waves">
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+        </div>
+    </div>
+    
+    <!-- Form xác nhận tham gia -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <button class="modal-close" id="modal-close">×</button>
+            
+            <div id="form-container">
+                <h2 class="modal-title">Xác Nhận Tham Gia Sinh Nhật</h2>
+                
+                <form id="rsvp-form">
+                    <div class="form-group">
+                        <label class="form-label" for="guest-name">Tên của bạn:</label>
+                        <input type="text" id="guest-name" name="guest-name" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="phone-number">Số điện thoại:</label>
+                        <input type="tel" id="phone-number" name="phone-number" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="num-guests">Số người tham gia:</label>
+                        <input type="number" id="num-guests" name="num-guests" min="1" max="10" value="1" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="message">Lời nhắn (nếu có):</label>
+                        <textarea id="message" name="message" class="form-input" rows="3"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="form-submit">Gửi xác nhận</button>
+                </form>
+            </div>
+            
+            <div class="success-message" id="success-message">
+                <div class="success-icon">✅</div>
+                <h3>Xác nhận thành công!</h3>
+                <p>Cảm ơn bạn đã xác nhận tham gia sinh nhật.</p>
+                <p>Bé Thanh Yên rất vui khi bạn đến dự tiệc!</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Tạo bong bóng trang trí
+        function createBubbles() {
+            const bubblesContainer = document.getElementById('bubbles');
+            const bubbleCount = 30;
+            
+            for (let i = 0; i < bubbleCount; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                
+                // Đặt kích thước ngẫu nhiên
+                const size = Math.random() * 20 + 5;
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                
+                // Đặt vị trí ngang ngẫu nhiên
+                bubble.style.left = `${Math.random() * 100}%`;
+                
+                // Đặt tốc độ và độ trễ ngẫu nhiên
+                const duration = Math.random() * 10 + 5;
+                const delay = Math.random() * 5;
+                
+                bubble.style.animation = `rise ${duration}s linear ${delay}s infinite`;
+                
+                // Thêm bong bóng vào container
+                bubblesContainer.appendChild(bubble);
+            }
+        }
+        
+        // Tạo cá bơi
+        function createFish() {
+            const cardContainer = document.querySelector('.card-container');
+            const fishEmojis = ['🐠', '🐟', '🐡', '🦈'];
+            
+            setInterval(() => {
+                const fish = document.createElement('div');
+                fish.className = 'fish';
+                
+                // Chọn emoji cá ngẫu nhiên
+                fish.innerText = fishEmojis[Math.floor(Math.random() * fishEmojis.length)];
+                
+                // Đặt vị trí dọc ngẫu nhiên
+                fish.style.bottom = `${Math.random() * 60 + 20}px`;
+                
+                // Đặt tốc độ ngẫu nhiên
+                const duration = Math.random() * 15 + 10;
+                fish.style.animation = `swim-fish ${duration}s linear`;
+                
+                // Xóa cá sau khi hoàn thành animation
+                setTimeout(() => {
+                    fish.remove();
+                }, duration * 1000);
+                
+                cardContainer.appendChild(fish);
+            }, 2000);
+        }
+        
+        // Tạo hiệu ứng confetti
+        function createConfetti() {
+            const cardContainer = document.querySelector('.card-container');
+            const colors = ['#FF69B4', '#87CEFA', '#FFD700', '#98FB98', '#DDA0DD'];
+            
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                // Đặt màu ngẫu nhiên
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Đặt vị trí ngang ngẫu nhiên
+                confetti.style.left = `${Math.random() * 100}%`;
+                
+                // Đặt tốc độ và độ trễ ngẫu nhiên
+                const duration = Math.random() * 5 + 3;
+                const delay = Math.random() * 5;
+                
+                confetti.style.animation = `confetti-fall ${duration}s linear ${delay}s infinite`;
+                
+                // Thêm confetti vào container
+                cardContainer.appendChild(confetti);
+            }
+        }
+        
+        // Tạo hiệu ứng nổ tim khi nhấp vào thiệp
+        document.querySelector('.card-container').addEventListener('click', function(e) {
+            // Kiểm tra nếu click vào nút RSVP thì không tạo hiệu ứng
+            if (e.target.id === 'rsvp-button') return;
+            
+            const emojis = ['❤️', '🧜‍♀️', '🐚', '🐙', '🌊', '✨'];
+            const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            const heart = document.createElement('div');
+            heart.innerHTML = emoji;
+            heart.style.position = 'absolute';
+            heart.style.fontSize = '28px';
+            heart.style.left = `${e.clientX - this.getBoundingClientRect().left}px`;
+            heart.style.top = `${e.clientY - this.getBoundingClientRect().top}px`;
+            heart.style.pointerEvents = 'none';
+            heart.style.zIndex = '10';
+            heart.style.opacity = '1';
+            heart.style.transform = 'scale(0)';
+            heart.style.transition = 'all 0.5s ease';
+            
+            setTimeout(() => {
+                heart.style.transform = 'scale(1) translateY(-40px)';
+                heart.style.opacity = '0';
+            }, 50);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 2000);
+            
+            this.appendChild(heart);
+        });
+        
+        // Xử lý form xác nhận tham gia
+        document.addEventListener('DOMContentLoaded', function() {
+            const rsvpButton = document.getElementById('rsvp-button');
+            const modalOverlay = document.getElementById('modal-overlay');
+            const modalClose = document.getElementById('modal-close');
+            const rsvpForm = document.getElementById('rsvp-form');
+            const formContainer = document.getElementById('form-container');
+            const successMessage = document.getElementById('success-message');
+            
+            // Mở form xác nhận
+            rsvpButton.addEventListener('click', function() {
+                modalOverlay.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; // Ngăn cuộn trang
+            });
+            
+            // Đóng form xác nhận
+            modalClose.addEventListener('click', function() {
+                modalOverlay.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Cho phép cuộn trang
+                
+                // Reset form và thông báo
+                formContainer.style.display = 'block';
+                successMessage.style.display = 'none';
+                rsvpForm.reset();
+            });
+            
+            // Xử lý khi nhấn bên ngoài form
+            modalOverlay.addEventListener('click', function(e) {
+                if (e.target === modalOverlay) {
+                    modalClose.click();
+                }
+            });
+            
+            // Xử lý khi gửi form (sử dụng GET method - đơn giản và ổn định)
+            rsvpForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Hiển thị loading state
+                const submitButton = document.querySelector('.form-submit');
+                const originalText = submitButton.innerHTML;
+                submitButton.innerHTML = 'Đang gửi... ⏳';
+                submitButton.disabled = true;
+                
+                // Lấy dữ liệu từ form
+                const name = document.getElementById('guest-name').value.trim();
+                const phone = document.getElementById('phone-number').value.trim();
+                const numGuests = document.getElementById('num-guests').value;
+                const message = document.getElementById('message').value.trim();
+                
+                // Kiểm tra dữ liệu bắt buộc
+                if (!name || !phone) {
+                    showErrorMessage('Vui lòng điền đầy đủ tên và số điện thoại!');
+                    submitButton.innerHTML = originalText;
+                    submitButton.disabled = false;
+                    return;
+                }
+                
+                console.log('Đang gửi dữ liệu:', {name, phone, numGuests, message});
+                
+                // URL Google Apps Script
+                const scriptURL = 'https://script.google.com/macros/s/AKfycbzIeDmd6KIia-SOD4ejb2YTmgCGxay1ZygkqLO3BzNlpgzBd6zHdZfHCEYOT-TTWgDD/exec';
+                
+                // Tạo form ẩn với method GET (không gặp CORS!)
+                const hiddenForm = document.createElement('form');
+                hiddenForm.action = scriptURL;
+                hiddenForm.method = 'GET';
+                hiddenForm.target = 'hidden_iframe';
+                hiddenForm.style.display = 'none';
+                
+                // Thêm các field vào form
+                const fields = {
+                    'name': name,
+                    'phone': phone, 
+                    'numGuests': numGuests,
+                    'message': message
+                };
+                
+                Object.keys(fields).forEach(fieldName => {
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = fieldName;
+                    input.value = fields[fieldName];
+                    hiddenForm.appendChild(input);
+                });
+                
+                // Tạo iframe ẩn để nhận response
+                let hiddenIframe = document.getElementById('hidden_iframe');
+                if (!hiddenIframe) {
+                    hiddenIframe = document.createElement('iframe');
+                    hiddenIframe.name = 'hidden_iframe';
+                    hiddenIframe.id = 'hidden_iframe';
+                    hiddenIframe.style.display = 'none';
+                    document.body.appendChild(hiddenIframe);
+                }
+                
+                // Listen for iframe load (form submission complete)
+                hiddenIframe.onload = function() {
+                    console.log('✅ Form submitted successfully via GET method');
+                    
+                    // Khôi phục nút submit
+                    submitButton.innerHTML = originalText;
+                    submitButton.disabled = false;
+                    
+                    // Hiển thị thành công
+                    showSuccessMessage();
+                    
+                    // Cleanup
+                    if (hiddenForm.parentNode) {
+                        hiddenForm.remove();
+                    }
+                };
+                
+                // Submit form
+                document.body.appendChild(hiddenForm);
+                console.log('Gửi form với GET method đến:', scriptURL);
+                hiddenForm.submit();
+            });
+            
+            // Hiển thị thông báo thành công
+            function showSuccessMessage() {
+                formContainer.style.display = 'none';
+                successMessage.style.display = 'block';
+                
+                // Tự động đóng sau 3 giây
+                setTimeout(() => {
+                    modalClose.click();
+                }, 3000);
+            }
+            
+            // Hiển thị thông báo lỗi
+            function showErrorMessage(message) {
+                // Tạo modal thông báo lỗi
+                const errorModal = document.createElement('div');
+                errorModal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background-color: rgba(0, 0, 0, 0.7);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    z-index: 100;
+                `;
+                
+                errorModal.innerHTML = `
+                    <div style="
+                        background: linear-gradient(135deg, #fff4f8, #f0f8ff);
+                        padding: 20px;
+                        border-radius: 15px;
+                        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                        max-width: 400px;
+                        width: 90%;
+                        text-align: center;
+                        animation: modal-appear 0.5s ease;
+                    ">
+                        <div style="font-size: 50px; margin-bottom: 15px;">❌</div>
+                        <h3 style="color: #dc3545; font-size: 1.2rem; margin-bottom: 10px; font-weight: bold;">Lỗi</h3>
+                        <p style="color: #5e5e5e; margin-bottom: 20px; line-height: 1.5;">${message}</p>
+                        <button onclick="this.closest('div[style*=\"position: fixed\"]').remove()" 
+                                style="
+                                    padding: 10px 20px;
+                                    background: linear-gradient(to right, #dc3545, #c82333);
+                                    color: white;
+                                    border: none;
+                                    border-radius: 10px;
+                                    font-size: 1rem;
+                                    font-weight: bold;
+                                    cursor: pointer;
+                                    transition: all 0.3s;
+                                "
+                                onmouseover="this.style.transform='translateY(-2px)'"
+                                onmouseout="this.style.transform='translateY(0)'">
+                            Đóng
+                        </button>
+                    </div>
+                `;
+                
+                document.body.appendChild(errorModal);
+                
+                // Tự động xóa sau 5 giây
+                setTimeout(() => {
+                    if (errorModal.parentNode) {
+                        errorModal.remove();
+                    }
+                }, 5000);
+            }
+        });
+        
+        // Khởi tạo trang
+        window.onload = function() {
+            createBubbles();
+            createFish();
+            createConfetti();
+        };
+    </script>
+</body>
+</html>
+
+
